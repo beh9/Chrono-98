@@ -1,0 +1,47 @@
+[package]
+name = "chrono-98"
+version = "0.1.0"
+edition = "2021"
+description = "Chrono-98 — Themeable focus session timer and break manager for macOS"
+license = "Unlicense"
+# Keep local builds, recordings and session data out of packages, even without Git.
+include = [
+    "/LICENSE", "/README.md", "/THIRD_PARTY.md", "/Cargo.lock",
+    "/src/**/*.rs", "/examples/*.rs", "/tests/fixtures/tone.m4a",
+    "/scripts/*.sh", "/scripts/*.py", "/docs/*.md", "/docs/*.png",
+    "/assets/*.icns", "/assets/*.png", "/assets/**/README.md",
+    "/assets/ruthless/**/*.png", "/assets/*/audio/*.flac", "/assets/*/audio/*.wav",
+    "!**/._*",
+]
+
+[features]
+default = ["audio", "file-dialog"]
+audio = ["dep:rodio"]
+file-dialog = ["dep:rfd"]
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+egui = "0.29"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["clock"] }
+directories = "5.0"
+arboard = "3.4"
+rodio = { version = "0.22.2", optional = true, default-features = false, features = ["playback", "wav", "symphonia-adpcm", "mp3", "vorbis", "flac", "mp4", "symphonia-alac"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+rfd = { version = "0.15", optional = true }
+raw-window-handle = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSResponder", "NSScreen", "NSView", "NSWindow"] }
+objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSRunLoop", "block2"] }
+objc2-core-foundation = "0.3"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+rfd = { version = "0.15", optional = true, default-features = false, features = ["xdg-portal"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

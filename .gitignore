@@ -1,0 +1,37 @@
+# Builds, local release archives and macOS metadata
+/target
+/dist
+*.app/
+*.dmg
+*.zip
+.DS_Store
+._*
+
+# Local screen recordings
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+
+# Session history and imported audio if the OS data directory is unavailable
+/.chrono-98_data/
+/.chrono2077_data/
+/state.json
+/state.*.tmp
+/clips/
+
+# Local development and signing credentials
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile
+.idea/
+.vscode/
+__pycache__/
+*.log
